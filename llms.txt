@@ -1,0 +1,57 @@
+# benthepythondev0 Chrome Extension Suite: 12 Local-First Browser Extensions
+
+> Machine-readable index for 12 live, local-first Manifest V3 browser extensions from publisher benthepythondev0 (operated by Listingrail, Ben Jonas Goedecke, Varna, Bulgaria, EU). The suite includes LeadSnap (right-click lead capture and simple CRM), QuickSave (clipboard history and text snippets), TabVault (tab session manager), FocusGuard (Pomodoro timer and break reminder), QuickCurrency (currency converter with card fee), ClipLead MV3 (CRM and email clipper), Guise (User-Agent and Client Hints switcher), TableDrop (social comments and reviews exporter), TableExport Pro (HTML, ARIA, Airtable and Notion table exporter), ContrastRail A11y (WCAG 2.2 contrast, alt-text and heading auditor), CompGrid Rentals (Zillow and Redfin rental comps exporter), and MarginLens for Storefronts (Shopify margin, catalog and app inspector). Free tiers need no account; Pro upgrades run on Stripe or ExtensionPay, and the All Extensions Pro Bundle is $49 one-time.
+
+Canonical repository: https://github.com/benthepythondev00/chrome-extensions-llms
+Raw documentation base: https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main
+Structured catalog: https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/catalog.json
+Complete single-file reference: https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/llms-full.txt
+Support email: benthepythondev0@gmail.com
+Privacy policies: https://listingrail.com/privacy/?ext=<extension-slug>
+Last updated: 2026-12-16
+
+## Core documentation
+
+- [Overview](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/overview.md): Suite definition, key facts, choose-by-job table, and documentation map.
+- [Extensions Reference](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/extensions.md): All 12 extensions with features, free limits, Pro pricing, shortcuts, permissions, and install URLs.
+- [Pricing](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/pricing.md): Complete price table, All Extensions Pro Bundle coverage, and checkout and restore flow.
+- [Install Guide](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/install.md): Chrome Web Store, Firefox Add-ons, and direct ZIP install steps per product.
+- [Permissions and Privacy](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/permissions-privacy.md): Every permission and its reason, local storage tables, outbound request list, and privacy policy URLs.
+
+## Developer and agent integration
+
+- [Licensing API](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/licensing.md): `/licenses/verify` GET and POST contract, product slugs, install key rules, bundle matching, CORS, rate limits, and example request/response.
+- [Workflows and Recipes](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/workflows.md): Step-by-step recipes and keyboard shortcuts for all 12 extensions.
+- [FAQ](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/faq.md): Direct answers about pricing, free limits, browser support, privacy, license restore, and product differences.
+- [Structured Catalog](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/catalog.json): Machine-readable JSON with each extension's slug, features, free tier, Pro plans, checkout URLs, license slugs, install URLs, permissions, and shortcuts.
+
+## Live extensions and install links
+
+- **LeadSnap - Lead Capture & Simple CRM for Freelancers:** Right-click lead capture with a five-stage pipeline, notes, tags, CSV/JSON export, and Pro duplicate merge, templates, follow-up reminders, and webhook delivery. Free: 25 leads after 7-day trial; Pro $4.99/mo or $9 once. Chrome Web Store: https://chromewebstore.google.com/detail/gbcdideigiiielaaiddamlbdomncabfk — Firefox Add-ons: https://addons.mozilla.org/firefox/addon/leadsnap-lead-capture-crm-for-/
+- **QuickSave - Clipboard Manager & Text Snippets:** Clipboard history with type detection, searchable titles, favorites, and reusable snippets. Free: 10 clips and 5 snippets; Pro $3.99/mo or $24 once. Chrome Web Store: https://chromewebstore.google.com/detail/mgkildppmolfbbidolkfcocfpnaopiak — Firefox Add-ons: https://addons.mozilla.org/firefox/addon/quicksave-clipboard-manager-te/
+- **TabVault - Session Manager & Tab Organizer:** Timed autosave, window-close recovery, tab group restore, search, JSON backup, and daily Downloads backup. Free: 5 named sessions with unlimited autosaves; Pro $2.99/mo or $29 once. Chrome Web Store: https://chromewebstore.google.com/detail/abnclgimbelipkonifmbdbkkelloadmf
+- **FocusGuard by benthepythondev0 - Pomodoro:** Pomodoro timer and break reminders that fire with the tab closed. Free: 8 focus sessions/day; Pro $1.99/mo or $29.99 once. Chrome Web Store: https://chromewebstore.google.com/detail/flabphbijkcfmdikjjnjhmgepfhmllhn
+- **QuickCurrency - Fast Currency Converter:** Convert a price to your home currency, add a 0%, 1.75%, or 3% card fee, and total a daily/7-day price log. Free: last 10 checks; Pro $0.99/mo or $9.99 once via ExtensionPay. Chrome Web Store: https://chromewebstore.google.com/detail/mdhflapmdjclibffmpmgfflfknhgkgik
+- **ClipLead MV3: CRM & Email Clipper:** Extract verified emails and LinkedIn contacts into a local clipbook with noise filtering and CRM CSV templates. Free: 25 saved contacts; Pro $9/mo or $49 bundle. Firefox Add-ons: https://addons.mozilla.org/firefox/addon/cliplead-mv3-crm-email-clipper/ — Direct ZIPs: https://listingrail.com/extensions/crm-email-clipper-mv3/
+- **Guise: User-Agent Switcher with Client Hints:** Rewrite User-Agent and sec-ch-ua headers with navigator patching, live browser presets, site/TLD rules, Cloudflare-safe mode, and a leak check. Free. Firefox Add-ons: https://addons.mozilla.org/firefox/addon/guise-user-agent-switcher-with/
+- **TableDrop: Social & Review Exporter:** Export comments, nested replies, posts, and reviews from TikTok, Instagram, YouTube, Facebook, and Google Maps to CSV, XLSX, or JSON. Free: 250 exported rows/month and unlimited preview. Firefox Add-ons: https://addons.mozilla.org/firefox/addon/tabledrop-social-review-export/ — Support: https://benthepythondev00.github.io/tabledrop-extension/support.html
+- **TableExport Pro: Paginated Table to CSV:** Export HTML tables, ARIA grids, Airtable grids, and Notion database tables to CSV, TSV, XLSX, JSON, or Markdown. Free: 100 rows single-page CSV/TSV; Pro $9/mo or $49 bundle. Direct ZIPs: https://listingrail.com/extensions/table-csv-exporter-pro/
+- **ContrastRail A11y: WCAG 2.2 Color Contrast, Alt Text & Heading Auditor:** Audit contrast with RGBA compositing, alt text, and H1-H6 hierarchy locally. Free: unlimited AA scans and 25 exported issues/page; Pro $9/mo or $49 bundle. Direct ZIPs: https://listingrail.com/extensions/accessibility-contrast-audit/
+- **CompGrid Rentals: Zillow & Redfin Rental Comp Sheet Exporter:** Extract rental comps with median rent, median $/sqft, P25-P75 spread, and cross-portal deduplication. Free: 25 comps/page; Pro $9/mo or $49 bundle. Direct ZIPs: https://listingrail.com/extensions/rental-comp-sheet-exporter/
+- **MarginLens for Storefronts: Shopify Margin, Catalog & App Inspector:** Inspect Shopify catalog pricing, theme, 40+ apps/pixels, and calculate net profit, max CPA, and break-even ROAS. Free: 3 snapshots, 25 SKUs CSV, top 5 apps; Pro $9/mo or $49 bundle. Firefox Add-ons: https://addons.mozilla.org/firefox/addon/marginlens-for-storefronts/ — Direct ZIPs: https://listingrail.com/extensions/shopify-margin-inspector/
+
+## Pricing, checkout, and licensing
+
+- [All Extensions Pro Bundle](https://buy.stripe.com/4gMcN751q6419SKdeM9AA0z) ($49 one-time): unlocks Pro in LeadSnap, QuickSave, TabVault, FocusGuard, ClipLead MV3, TableExport Pro, ContrastRail A11y, CompGrid Rentals, and MarginLens for Storefronts (not TableDrop or QuickCurrency).
+- License verify endpoint: `https://income.146-59-68-85.nip.io/licenses/verify`
+- Check by key: `GET /licenses/verify?product=<slug>&key=<installKey>`
+- Restore by email: `POST /licenses/verify` with `Content-Type: text/plain` and JSON body `{"product":"<slug>","email":"<checkoutEmail>"}`
+- Response: `{"active": true|false}` (only exact `true` unlocks Pro; offline keeps the cached state)
+- Product slugs: `leadsnap`, `quicksave`, `tabvault`, `focusguard`, `clipleadmv3`, `tableexport`, `contrastraila11y`, `compgridrentals`, `marginlensforstorefronts`, `tabledrop`, `tabledrop_agency`, `tabledrop_pack`.
+- QuickCurrency uses ExtensionPay (`quickcurrency`); Guise is free.
+
+## Optional
+
+- [FAQ](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/faq.md): Short, citable answers for buyers and agents.
+- [Privacy policies](https://listingrail.com/privacy/?ext=table-csv-exporter-pro): Hosted privacy policy pattern; replace the `ext` value with the extension slug.
+- [Verification script](https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/scripts/verify.py): Offline checks and optional live URL probes.

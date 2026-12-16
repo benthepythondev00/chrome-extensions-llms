@@ -1,0 +1,967 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-16",
+  "suite": {
+    "name": "benthepythondev0 Chrome Extension Suite",
+    "publisher": "benthepythondev0",
+    "operator": "Listingrail (Ben Jonas Goedeke, Varna, Bulgaria, EU)",
+    "supportEmail": "benthepythondev0@gmail.com",
+    "summary": "Twelve live, local-first Manifest V3 browser extensions for lead capture, clipboard history, tab sessions, Pomodoro focus, currency conversion, email and CRM clipping, user-agent switching, social comment export, table export, accessibility auditing, rental comps, and Shopify margin analysis.",
+    "extensionCount": 12,
+    "localFirst": true,
+    "browsers": [
+      "Chrome (Manifest V3)",
+      "Firefox (Manifest V3, 140+)",
+      "Microsoft Edge (Manifest V3 ZIP builds where listed)"
+    ],
+    "bundle": {
+      "name": "All Extensions Pro Bundle",
+      "priceUsd": 49,
+      "billing": "one-time",
+      "url": "https://buy.stripe.com/4gMcN751q6419SKdeM9AA0z",
+      "acceptedByLicenseProducts": [
+        "leadsnap",
+        "quicksave",
+        "tabvault",
+        "focusguard",
+        "clipleadmv3",
+        "tableexport",
+        "contrastraila11y",
+        "compgridrentals",
+        "marginlensforstorefronts"
+      ],
+      "notes": "One $49 Stripe checkout unlocks Pro in every extension whose license product is registered with the shared license service: LeadSnap, QuickSave, TabVault, FocusGuard, ClipLead MV3, TableExport Pro, ContrastRail A11y, CompGrid Rentals, and MarginLens for Storefronts. TableDrop and QuickCurrency are not covered; Guise is free."
+    },
+    "licenseVerify": {
+      "url": "https://income.146-59-68-85.nip.io/licenses/verify",
+      "methodGet": "GET /licenses/verify?product=<licenseProductSlug>&key=<installKey>",
+      "methodPost": "POST /licenses/verify with Content-Type: text/plain and JSON body {\"product\":\"<licenseProductSlug>\",\"email\":\"<checkoutEmail>\"}",
+      "response": {
+        "active": "boolean"
+      },
+      "cors": "access-control-allow-origin: *",
+      "cacheControl": "no-store",
+      "notes": "The endpoint answers only {\"active\": true|false}. The install key is a locally generated random UUID with dashes removed, passed as Stripe client_reference_id and accepted when it matches [A-Za-z0-9_-]{16,200}. A license row for the all_extensions bundle is accepted for every product slug. The service stores one-way hashes of the key and checkout email with plan and active state. Per-IP limits in the service are 30 key checks per 60 seconds and 5 email checks per 600 seconds."
+    }
+  },
+  "extensions": [
+    {
+      "slug": "leadsnap",
+      "folder": "leadsnap",
+      "name": "LeadSnap - Lead Capture & Simple CRM for Freelancers",
+      "shortName": "LeadSnap",
+      "category": "Lead capture and CRM",
+      "summary": "Local-first Chrome and Firefox extension that captures a lead from any webpage with a right-click and tracks it through a five-stage freelance CRM pipeline without an account.",
+      "description": "LeadSnap saves names, emails, phone numbers, companies, LinkedIn profiles, and websites from pages you select, then keeps them in a searchable list or a New, Contacted, Proposal, Won, Lost pipeline. New installs start with a 7-day Pro trial without a card; after the trial the free plan keeps up to 25 leads, which remain readable and exportable. Pro adds unlimited leads, duplicate merging, email templates, follow-up reminders, deal value and address fields, and an optional user-configured webhook.",
+      "features": [
+        "Right-click capture with smart parsing of name, email, phone, LinkedIn, and website",
+        "Five-stage pipeline view (New, Contacted, Proposal, Won, Lost) and list view with search and filters",
+        "Notes, tags, duplicate detection, and UTF-8 CSV or JSON export",
+        "7-day Pro trial on new installs without a card; free plan then keeps 25 leads",
+        "Pro duplicate finder with one-click merge by email, profile link, or name plus company",
+        "Pro email templates with {{first_name}}, {{company}}, and {{source}} variables",
+        "Pro follow-up dates, reminder notifications, and toolbar badge",
+        "Pro optional webhook delivery to Zapier, Make, or n8n only when you press Send"
+      ],
+      "free": "Up to 25 saved leads after the 7-day Pro trial, with the pipeline, notes, tags, search, and CSV/JSON export. Saved leads remain readable and exportable at the limit.",
+      "pro": {
+        "monthlyUsd": 4.99,
+        "monthlyUrl": "https://buy.stripe.com/9B66oJ2Ti2RP3umeiQ9AA08",
+        "lifetimeUsd": 9,
+        "lifetimeUrl": "https://buy.stripe.com/fZueVf2TieAx3um2A89AA09",
+        "bundleEligible": true,
+        "notes": "Unlimited leads, follow-up reminders, duplicate merging, email templates, deal value and address fields, and webhook delivery. Restore Pro on another browser with the checkout email."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "leadsnap"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Chrome",
+        "Firefox"
+      ],
+      "installs": [
+        {
+          "store": "chrome-web-store",
+          "label": "Chrome Web Store",
+          "id": "gbcdideigiiielaaiddamlbdomncabfk",
+          "url": "https://chromewebstore.google.com/detail/gbcdideigiiielaaiddamlbdomncabfk"
+        },
+        {
+          "store": "firefox-addons",
+          "label": "Firefox Add-ons",
+          "slug": "leadsnap-lead-capture-crm-for-",
+          "url": "https://addons.mozilla.org/firefox/addon/leadsnap-lead-capture-crm-for-/"
+        }
+      ],
+      "landingUrl": null,
+      "privacyUrl": "https://listingrail.com/privacy/?ext=leadsnap",
+      "permissions": [
+        {
+          "name": "contextMenus",
+          "why": "Adds the 'Add to LeadSnap' right-click menu item."
+        },
+        {
+          "name": "storage",
+          "why": "Stores leads, settings, counters, and the pending right-click capture in chrome.storage.local."
+        },
+        {
+          "name": "activeTab",
+          "why": "Reads selected text only after the user chooses 'Add to LeadSnap'."
+        },
+        {
+          "name": "notifications",
+          "why": "Shows capture errors and Pro follow-up reminders."
+        },
+        {
+          "name": "alarms",
+          "why": "Wakes the extension at a lead's follow-up time and refreshes the due-follow-ups badge."
+        }
+      ],
+      "optionalHostPermissions": [
+        "https://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "shortcuts": []
+    },
+    {
+      "slug": "quicksave",
+      "folder": "quicksave",
+      "name": "QuickSave - Clipboard Manager & Text Snippets",
+      "shortName": "QuickSave",
+      "category": "Clipboard manager and text snippets",
+      "summary": "Clipboard history and /shortcut text snippets that stay in your browser, with type detection, searchable titles, favorites, and one-click copy.",
+      "description": "QuickSave saves the text you copy, detects links, email addresses, phone numbers, and code, and lets you search past copies by text or optional title. You can star favorites so clearing history keeps them, create reusable text snippets under short names, and copy any item back with one click. Free keeps 10 clipboard items and 5 snippets forever; Pro removes both limits.",
+      "features": [
+        "Automatic clipboard history with smart content type detection (URLs, emails, phone numbers, code)",
+        "Searchable clips with optional custom titles and starred favorites protected when clearing history",
+        "Text snippets with short names and usage tracking",
+        "One-click copy, undo, light/dark/system themes, and JSON export",
+        "Free tier: 10 clipboard items and 5 text snippets",
+        "Pro tier: unlimited clipboard items and unlimited snippets",
+        "Low-volume rating prompt after 10 copies, at most twice, with nothing gated or rewarded"
+      ],
+      "free": "10 clipboard items and 5 text snippets forever, with search, starring, undo, dark mode, and JSON export.",
+      "pro": {
+        "monthlyUsd": 3.99,
+        "monthlyUrl": "https://buy.stripe.com/eVq9AV9hG8c91me3Ec9AA0a",
+        "lifetimeUsd": 24,
+        "lifetimeUrl": "https://buy.stripe.com/bJe5kFbpOdwt9SK4Ig9AA0b",
+        "bundleEligible": true,
+        "notes": "Unlimited clipboard items and snippets. Folder organization and cloud sync are marked coming soon in the README and are not part of the current free or Pro feature list."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "quicksave"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Chrome",
+        "Firefox"
+      ],
+      "installs": [
+        {
+          "store": "chrome-web-store",
+          "label": "Chrome Web Store",
+          "id": "mgkildppmolfbbidolkfcocfpnaopiak",
+          "url": "https://chromewebstore.google.com/detail/mgkildppmolfbbidolkfcocfpnaopiak"
+        },
+        {
+          "store": "firefox-addons",
+          "label": "Firefox Add-ons",
+          "slug": "quicksave-clipboard-manager-te",
+          "url": "https://addons.mozilla.org/firefox/addon/quicksave-clipboard-manager-te/"
+        }
+      ],
+      "landingUrl": "https://benthepythondev00.github.io/quicksave-extension/",
+      "privacyUrl": "https://listingrail.com/privacy/?ext=quicksave",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Keeps clips, snippets, settings, and counters in chrome.storage.local."
+        },
+        {
+          "name": "clipboardRead",
+          "why": "Saves the text currently on the clipboard when the popup opens, when 'Auto-save clipboard' is enabled."
+        },
+        {
+          "name": "clipboardWrite",
+          "why": "Copies a selected clip or snippet back to the clipboard on click."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": []
+    },
+    {
+      "slug": "tabvault",
+      "folder": "tabvault",
+      "name": "TabVault - Session Manager & Tab Organizer",
+      "shortName": "TabVault",
+      "category": "Tab session manager",
+      "summary": "Autosaves open browser tabs and restores tab groups with their names, colors, and collapsed state; free keeps 5 named sessions plus unlimited autosaves.",
+      "description": "TabVault autosaves open tabs every 15 minutes by default (adjustable from 5 to 60) and whenever a window closes, keeping the last 10 autosaves by default (up to 50). Restores bring back tabs and Chrome tab groups with their names, colors, and collapsed state. Free keeps 5 named sessions plus unlimited autosaves that never count toward that limit; Pro adds unlimited named sessions, workspaces, and automatic backups of every saved session.",
+      "features": [
+        "Timed autosave (5 to 60 minutes) and window-close recovery; keeps the last 10 autosaves by default, configurable up to 50",
+        "Restore any autosave or promote it to a named session",
+        "Chrome tab groups restored with names, colors, and collapsed state",
+        "Right-click a tab to save selected tabs to TabVault (Chrome 150+)",
+        "Optional daily JSON backup file in Downloads/TabVault with Import for reinstall recovery",
+        "Search across sessions and tabs, JSON export/import, and light/dark themes",
+        "Free: 5 named sessions with unlimited autosaves; Pro: unlimited sessions, workspaces, and automatic backups of every saved session"
+      ],
+      "free": "5 named sessions with unlimited autosaves, tab group restore, 15-minute autosave, window-close recovery, search, JSON export/import, daily Downloads backup, and light/dark themes.",
+      "pro": {
+        "monthlyUsd": 2.99,
+        "monthlyUrl": "https://buy.stripe.com/28E7sN1Pe1NL1me5Mk9AA0G",
+        "lifetimeUsd": 29,
+        "lifetimeUrl": "https://buy.stripe.com/aFa14p1Pe8c9aWO4Ig9AA0x",
+        "bundleEligible": true,
+        "notes": "Unlimited named sessions, workspaces, automatic backups of every saved session, and priority support. Restore by checkout email on another browser."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "tabvault"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Chrome"
+      ],
+      "installs": [
+        {
+          "store": "chrome-web-store",
+          "label": "Chrome Web Store",
+          "id": "abnclgimbelipkonifmbdbkkelloadmf",
+          "url": "https://chromewebstore.google.com/detail/abnclgimbelipkonifmbdbkkelloadmf"
+        }
+      ],
+      "landingUrl": null,
+      "privacyUrl": "https://listingrail.com/privacy/?ext=tabvault",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Stores sessions, autosaves, and settings locally."
+        },
+        {
+          "name": "tabs",
+          "why": "Reads open tabs and reopens them during restore."
+        },
+        {
+          "name": "tabGroups",
+          "why": "Saves and restores Chrome tab groups."
+        },
+        {
+          "name": "alarms",
+          "why": "Drives the autosave timer and daily backup schedule."
+        },
+        {
+          "name": "contextMenus",
+          "why": "Adds 'Save selected tabs to TabVault' to the tab context menu."
+        },
+        {
+          "name": "downloads (optional)",
+          "why": "Requested only when the user enables the daily backup file."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": []
+    },
+    {
+      "slug": "focusguard",
+      "folder": "focusguard",
+      "name": "FocusGuard by benthepythondev0 - Pomodoro",
+      "shortName": "FocusGuard",
+      "category": "Pomodoro timer and break reminder",
+      "summary": "Pomodoro timer and break reminder by benthepythondev0 with 8 free focus sessions per day, desktop notifications even when the tab is closed, and Pro weekly statistics.",
+      "description": "FocusGuard is the Pomodoro timer published by benthepythondev0 (Chrome Web Store ID flabphbijkcfmdikjjnjhmgepfhmllhn). It runs locally in the toolbar with pause, resume, and manual focus or break switching, default focus 25 minutes, short break 5 minutes, long break 15 minutes, and configurable ranges. Break reminders fire through Chrome alarms and notifications even when the tab is closed. Free includes 8 focus sessions per day with every timer setting and unlimited breaks; Pro removes the daily limit and adds detailed weekly focus statistics.",
+      "features": [
+        "Pomodoro sessions with pause, resume, and manual focus or break switching",
+        "Configurable focus (1 to 120 min), short break (1 to 30 min), long break (1 to 60 min), and long-break cadence (1 to 10 sessions; default 4)",
+        "Optional auto-start and break notifications that fire with the tab closed",
+        "Session tracking, light/dark/system themes, and local-only storage",
+        "Free: 8 focus sessions per day with unlimited breaks and every timer setting",
+        "Pro: unlimited focus sessions, detailed weekly statistics and daily averages, and priority support"
+      ],
+      "free": "8 focus sessions per day with all timer settings, pause and resume, unlimited breaks, notifications, and dark mode. Resets at midnight local time.",
+      "pro": {
+        "monthlyUsd": 1.99,
+        "monthlyUrl": "https://buy.stripe.com/aFadRb2Ti0JH4yqdeM9AA0u",
+        "lifetimeUsd": 29.99,
+        "lifetimeUrl": "https://buy.stripe.com/3cIcN73Xm1NL2qi5Mk9AA0v",
+        "bundleEligible": true,
+        "notes": "Unlimited daily sessions, detailed weekly statistics, and priority support. Purchase from Settings or restore by checkout email on another browser."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "focusguard"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Chrome"
+      ],
+      "installs": [
+        {
+          "store": "chrome-web-store",
+          "label": "Chrome Web Store",
+          "id": "flabphbijkcfmdikjjnjhmgepfhmllhn",
+          "url": "https://chromewebstore.google.com/detail/flabphbijkcfmdikjjnjhmgepfhmllhn"
+        }
+      ],
+      "landingUrl": null,
+      "privacyUrl": "https://listingrail.com/privacy/?ext=focusguard",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Saves timer settings and focus statistics locally."
+        },
+        {
+          "name": "alarms",
+          "why": "Drives the countdown in the background so a break reminder fires even when the tab is closed."
+        },
+        {
+          "name": "notifications",
+          "why": "Shows the alert when a focus session or break ends."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": [],
+      "disambiguation": "Several unrelated extensions use the FocusGuard name, including site blockers. This listing is the Pomodoro timer from publisher benthepythondev0 with Chrome Web Store ID flabphbijkcfmdikjjnjhmgepfhmllhn."
+    },
+    {
+      "slug": "quickcurrency",
+      "folder": "quickcurrency",
+      "name": "QuickCurrency - Fast Currency Converter",
+      "shortName": "QuickCurrency",
+      "category": "Currency converter",
+      "summary": "Chrome currency converter that converts a typed price into your home currency and adds your card's foreign transaction fee (none, 1.75%, or 3%).",
+      "description": "QuickCurrency answers one question while shopping abroad or planning a trip: what will this cost at home? Type a price and pick its currency; the popup shows the amount in your chosen home currency and lets you add a card foreign transaction fee of 0%, 1.75%, or 3%. A price log groups checks by day with day and 7-day totals. Daily rates come from the free fawazahmed0 currency API covering 200+ currencies plus crypto.",
+      "features": [
+        "Instant price conversion into a saved home currency",
+        "Optional card foreign transaction fee (none, 1.75%, or 3%) added to the result",
+        "Price log grouped by day with daily and 7-day totals",
+        "Daily rates from the free open fawazahmed0 currency API for 200+ currencies including crypto",
+        "Rate source line showing the exact rate used, for example 1 USD = 0.90 EUR plus fee",
+        "Free keeps the last 10 price-log checks; Pro keeps 500"
+      ],
+      "free": "All conversion and fee features, with the price log keeping the last 10 checks.",
+      "pro": {
+        "monthlyUsd": 0.99,
+        "monthlyUrl": null,
+        "lifetimeUsd": 9.99,
+        "lifetimeUrl": null,
+        "bundleEligible": false,
+        "provider": "ExtensionPay",
+        "notes": "Pro keeps 500 price-log checks at $0.99/month or $9.99 once, billed through ExtensionPay (extension id quickcurrency). QuickCurrency is not part of the shared All Extensions Pro Bundle license API."
+      },
+      "licenseVerify": {
+        "productSlugs": [],
+        "bundleEligible": false,
+        "provider": "ExtensionPay"
+      },
+      "platforms": [
+        "Chrome"
+      ],
+      "installs": [
+        {
+          "store": "chrome-web-store",
+          "label": "Chrome Web Store",
+          "id": "mdhflapmdjclibffmpmgfflfknhgkgik",
+          "url": "https://chromewebstore.google.com/detail/mdhflapmdjclibffmpmgfflfknhgkgik"
+        }
+      ],
+      "landingUrl": null,
+      "privacyUrl": "https://listingrail.com/privacy/?ext=quickcurrency",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Stores the home currency, preferences, and price log in chrome.storage.local."
+        },
+        {
+          "name": "content script on https://extensionpay.com/*",
+          "why": "ExtensionPay uses it to report a finished Pro payment. The popup fetches rates from cdn.jsdelivr.net with currency-api.pages.dev as fallback."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": []
+    },
+    {
+      "slug": "crm-email-clipper-mv3",
+      "folder": "crm-email-clipper-mv3",
+      "name": "ClipLead MV3: CRM & Email Clipper",
+      "shortName": "ClipLead",
+      "category": "Email clipper and local CRM",
+      "summary": "Manifest V3 CRM and email clipper that extracts verified emails and LinkedIn contact details into a local clipbook with noise filtering and HubSpot, Pipedrive, or Salesforce CSV templates.",
+      "description": "ClipLead MV3 reads mailto: links, JSON-LD Person/Organization/ContactPoint metadata, visible page text, and LinkedIn profile headings from the active tab to build a deduplicated local CRM clipbook. It filters Sentry telemetry hashes, Wixpress strings, retina asset filenames such as @2x.png, and noreply mailboxes, then organizes contacts across New, Outreach, Replied, and Qualified stages. Free includes active-tab scanning, noise filtering, clipboard email copy, TSV paste, and up to 25 saved contacts with standard CSV export. Pro removes the contact limit and adds pre-mapped HubSpot, Pipedrive, and Salesforce CSV templates plus JSON and RFC 6350 vCard exports.",
+      "features": [
+        "Extracts emails from mailto: links, JSON-LD contact metadata, and visible page text using space-joined TreeWalker nodes",
+        "Filters Sentry telemetry hashes, Wixpress strings, retina filenames, and noreply mailboxes",
+        "Captures LinkedIn profile name, headline, company, phone, and inferred email pattern",
+        "Deduplicates by email address or LinkedIn profile URL across four pipeline stages",
+        "One-click clip with Alt+Shift+C and toolbar badge count",
+        "Free: unlimited active-tab scans, clipboard copy, TSV paste, up to 25 saved contacts, and CSV export with UTF-8 BOM and formula-injection guard",
+        "Pro: unlimited saved contacts, HubSpot, Pipedrive, and Salesforce CSV templates, JSON export, and vCard (.vcf) export"
+      ],
+      "free": "Unlimited active-tab scanning, smart noise filtering, clipboard email copy, TSV paste, and up to 25 saved contacts with standard CSV export (UTF-8 BOM plus formula-injection protection).",
+      "pro": {
+        "monthlyUsd": 9,
+        "monthlyUrl": "https://buy.stripe.com/eVq7sNdxW9gd0iaa2A9AA0J",
+        "lifetimeUsd": null,
+        "lifetimeUrl": null,
+        "bundleEligible": true,
+        "notes": "$9/month via Stripe Checkout, or included in the $49 one-time All Extensions Pro Bundle. Restore on any browser with the checkout email."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "clipleadmv3"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Firefox",
+        "Chrome (direct ZIP)"
+      ],
+      "installs": [
+        {
+          "store": "firefox-addons",
+          "label": "Firefox Add-ons",
+          "slug": "cliplead-mv3-crm-email-clipper",
+          "url": "https://addons.mozilla.org/firefox/addon/cliplead-mv3-crm-email-clipper/"
+        },
+        {
+          "store": "direct-web",
+          "label": "Direct install page (Chrome, Firefox, Edge ZIP builds)",
+          "url": "https://listingrail.com/extensions/crm-email-clipper-mv3/"
+        }
+      ],
+      "landingUrl": "https://listingrail.com/extensions/crm-email-clipper-mv3/",
+      "privacyUrl": "https://listingrail.com/privacy/?ext=crm-email-clipper-mv3",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Persists the local CRM clipbook, pipeline stages, export settings, install key, and cached Pro status in chrome.storage.local."
+        },
+        {
+          "name": "activeTab",
+          "why": "Reads the active tab only when the user clicks the toolbar icon or presses Alt+Shift+C."
+        },
+        {
+          "name": "scripting",
+          "why": "Injects the local contact scanner into the active tab on demand without <all_urls> host permission."
+        },
+        {
+          "name": "clipboardWrite",
+          "why": "Copies emails or TSV rows only when the user clicks Copy."
+        },
+        {
+          "name": "downloads",
+          "why": "Saves requested CSV, JSON, or vCard files locally only when the user clicks Export."
+        }
+      ],
+      "hostPermissions": [
+        {
+          "pattern": "https://*.linkedin.com/*",
+          "why": "Registers a passive read-on-demand profile listener on LinkedIn tabs so details appear when the popup opens, with zero DOM changes on page load."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": [
+        {
+          "keys": "Alt+Shift+C",
+          "action": "Clip the active tab's primary contact immediately and update the toolbar badge."
+        }
+      ]
+    },
+    {
+      "slug": "guise",
+      "folder": "guise",
+      "name": "Guise: User-Agent Switcher with Client Hints",
+      "shortName": "Guise",
+      "category": "User-Agent and Client Hints switcher",
+      "summary": "Free User-Agent and Client Hints switcher that changes request headers and navigator APIs together, with live browser presets, per-domain rules, Cloudflare-safe mode, and a leak check.",
+      "description": "Guise switches the User-Agent header together with sec-ch-ua, sec-ch-ua-mobile, sec-ch-ua-platform, navigator.userAgent, appVersion, platform, vendor, and navigator.userAgentData so a site sees one consistent browser identity. Presets for Chrome, Edge, Firefox, and Safari on Windows, macOS, Linux, Android, and iPhone refresh their version numbers twice a day from Google and Mozilla release feeds. Site rules work for any domain or whole TLD, Cloudflare-safe mode keeps challenge domains on the real browser, and a built-in leak check reports what still leaks. Everything is free.",
+      "features": [
+        "Rewrites User-Agent and Client Hints request headers together; Firefox and Safari presets remove all sec-ch-ua* headers",
+        "Patches navigator.userAgent, appVersion, platform, vendor, and userAgentData (brands, platform, mobile, getHighEntropyValues) before page scripts run, including same-origin iframes",
+        "Current stable presets for Chrome, Edge, Firefox, and Safari on Windows, macOS, Linux, Android, and iPhone refreshed every 12 hours",
+        "Per-site and TLD rules (example.de, shop.co.uk, .fr) or 'real browser here', persisted across restarts",
+        "Cloudflare-safe mode on by default: challenges.cloudflare.com sees the real browser and challenged pages pause spoofing with one-click undo",
+        "Built-in leak check compares the current page's user agent, platform, vendor, Client Hints, high-entropy version list, a fresh iframe, a Web Worker, and window.chrome against the chosen identity"
+      ],
+      "free": "All features are free in v1, with no account, analytics, or tracking. Known limits are reported by the leak check: Web Workers keep the real userAgent, Firefox or Safari identities cannot remove Chrome's window.chrome, and cross-site iframes are patched slightly later (on commit).",
+      "pro": null,
+      "licenseVerify": {
+        "productSlugs": [],
+        "bundleEligible": false
+      },
+      "platforms": [
+        "Firefox"
+      ],
+      "installs": [
+        {
+          "store": "firefox-addons",
+          "label": "Firefox Add-ons",
+          "slug": "guise-user-agent-switcher-with",
+          "url": "https://addons.mozilla.org/firefox/addon/guise-user-agent-switcher-with/"
+        }
+      ],
+      "landingUrl": null,
+      "privacyUrl": "https://listingrail.com/privacy/?ext=guise",
+      "permissions": [
+        {
+          "name": "declarativeNetRequest",
+          "why": "Rewrites User-Agent and Client Hint request headers and sets the short-lived profile cookie on documents."
+        },
+        {
+          "name": "scripting",
+          "why": "Runs the commit-time navigator patch fallback, leak check, and Cloudflare challenge check."
+        },
+        {
+          "name": "webNavigation",
+          "why": "Applies per-site rules when a page or frame loads and detects Cloudflare challenge pages."
+        },
+        {
+          "name": "storage",
+          "why": "Keeps settings, site rules, and cached browser version numbers."
+        },
+        {
+          "name": "alarms",
+          "why": "Refreshes browser version numbers every 12 hours."
+        }
+      ],
+      "hostPermissions": [
+        {
+          "pattern": "<all_urls>",
+          "why": "Header rewriting and page patching must be able to apply to any site the user chooses."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": []
+    },
+    {
+      "slug": "tabledrop",
+      "folder": "tabledrop",
+      "name": "TableDrop: Social & Review Exporter",
+      "shortName": "TableDrop",
+      "category": "Social comments and reviews exporter",
+      "summary": "Exports comments, nested replies, posts, and reviews from TikTok, Instagram, YouTube, Facebook, and Google Maps to CSV, Excel (.xlsx), or JSON from the active tab.",
+      "description": "TableDrop scans the active tab on click and exports comments, nested replies, posts, and reviews from TikTok, Instagram, YouTube, Facebook, and Google Maps into UTF-8 BOM CSV, native OOXML .xlsx, or JSON. It opens collapsed reply threads and truncated 'Read more' text, records parent_id and reply_depth for replies, expands Google Maps review text in any page language, deduplicates rows, and supports pause, resume, and stop with no injected page overlays or account. Export allowance is counted only on Download; the free tier allows 250 exported rows per month with unlimited preview.",
+      "features": [
+        "Five platforms in one extension: TikTok, Instagram, YouTube, Facebook, and Google Maps",
+        "Captures nested replies with parent_id and reply_depth and expands collapsed threads and truncated text on every tier",
+        "Expands collapsed Google Maps 'More' review text in any page language",
+        "UTF-8 BOM RFC-4180 CSV, native .xlsx, and UTF-8 JSON tested with Arabic, Japanese, Cyrillic, and emoji text",
+        "Stable ID deduplication, pause/resume/stop controls, and download-only metering",
+        "Free preview of unlimited rows and 250 exported rows per month at $0",
+        "Paid plans listed on the store page: Pro $9/month for 10,000 rows, Agency $29/month for 100,000 rows, and a $9 one-time 3,000-row pack"
+      ],
+      "free": "Unlimited row preview and 250 exported rows per month at $0. Allowance is deducted only when Download is clicked.",
+      "pro": {
+        "monthlyUsd": 9,
+        "monthlyUrl": null,
+        "lifetimeUsd": null,
+        "lifetimeUrl": null,
+        "bundleEligible": false,
+        "extraPlans": [
+          {
+            "id": "agency",
+            "priceUsd": 29,
+            "billing": "monthly",
+            "label": "Agency: 100,000 rows per month",
+            "checkoutUrl": null
+          },
+          {
+            "id": "pack_3k",
+            "priceUsd": 9,
+            "billing": "one-time",
+            "label": "3,000-row pack that never expires",
+            "checkoutUrl": null
+          }
+        ],
+        "notes": "The public store listing describes Pro $9/month (10,000 rows), Agency $29/month (100,000 rows), and a $9 one-time 3,000-row pack. In the current source build the three Stripe checkout URLs are empty, so the buy buttons are disabled and only the free tier can be used. TableDrop is not currently registered in the shared license service catalog, so the All Extensions Pro Bundle does not unlock it."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "tabledrop",
+          "tabledrop_agency",
+          "tabledrop_pack"
+        ],
+        "bundleEligible": false
+      },
+      "platforms": [
+        "Firefox",
+        "Chrome (direct build)"
+      ],
+      "installs": [
+        {
+          "store": "firefox-addons",
+          "label": "Firefox Add-ons",
+          "slug": "tabledrop-social-review-export",
+          "url": "https://addons.mozilla.org/firefox/addon/tabledrop-social-review-export/"
+        }
+      ],
+      "landingUrl": "https://benthepythondev00.github.io/tabledrop-extension/",
+      "supportUrl": "https://benthepythondev00.github.io/tabledrop-extension/support.html",
+      "privacyUrl": "https://listingrail.com/privacy/?ext=tabledrop",
+      "permissions": [
+        {
+          "name": "activeTab",
+          "why": "Reads the current tab's URL and DOM only after the user clicks the TableDrop toolbar icon."
+        },
+        {
+          "name": "scripting",
+          "why": "Runs the local DOM scanner on the active tab when the user clicks Scan page."
+        },
+        {
+          "name": "storage",
+          "why": "Persists theme, export format, attribution toggle, monthly export count, plan and pack rows, license key, and the latest local preview table."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": []
+    },
+    {
+      "slug": "table-csv-exporter-pro",
+      "folder": "table-csv-exporter-pro",
+      "name": "TableExport Pro: Paginated Table to CSV",
+      "shortName": "TableExport Pro",
+      "category": "Table exporter",
+      "summary": "Exports HTML tables, ARIA data grids, Airtable grids, and Notion database tables to clean CSV, TSV, .xlsx, JSON, or Markdown, with multi-page stitching and formula-injection protection.",
+      "description": "TableExport Pro detects standard HTML tables, ARIA role=table/grid/treegrid structures, Airtable grids, and Notion database views, expands colspan and rowspan cells into an exact rectangular grid, and exports CSV, clipboard TSV, native Excel .xlsx, JSON, or Markdown. Pro adds multi-page Append page and Auto-Paginate controls that strip repeated headers across pages and deduplicate overlapping rows. Exports use UTF-8 BOM and optional spreadsheet formula defusal; everything runs locally in the browser.",
+      "features": [
+        "Detects HTML tables (skipping nested sub-table leakage), ARIA table/grid/treegrid div tables, Airtable grids, and Notion database views",
+        "Expands colspan and rowspan into exact column widths with RFC-4180 CSV quoting and UTF-8 BOM",
+        "Configurable delimiters (, ; tab), spreadsheet formula defusal for = + - @, clipboard TSV, native OOXML .xlsx, JSON, and Markdown",
+        "Pro multi-page Append page and Auto-Paginate Next controls strip repeated headers and deduplicate overlapping rows",
+        "Alt+Shift+E exports the active tab's primary table to CSV; toolbar badge shows captured row count",
+        "Free single-page CSV download and clipboard TSV copy up to 100 rows; no account"
+      ],
+      "free": "Single-page CSV download and clipboard TSV copy up to 100 rows, with no account required.",
+      "pro": {
+        "monthlyUsd": 9,
+        "monthlyUrl": "https://buy.stripe.com/9B63cx0La1NL4yq5Mk9AA0H",
+        "lifetimeUsd": null,
+        "lifetimeUrl": null,
+        "bundleEligible": true,
+        "notes": "$9/month via Stripe Checkout, or included in the $49 one-time All Extensions Pro Bundle. Restore by checkout email inside the popup."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "tableexport"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Chrome (direct ZIP)",
+        "Firefox (direct ZIP)",
+        "Edge (direct ZIP)"
+      ],
+      "installs": [
+        {
+          "store": "direct-web",
+          "label": "Direct install page (Chrome, Firefox, Edge ZIP builds)",
+          "url": "https://listingrail.com/extensions/table-csv-exporter-pro/"
+        }
+      ],
+      "landingUrl": "https://listingrail.com/extensions/table-csv-exporter-pro/",
+      "privacyUrl": "https://listingrail.com/privacy/?ext=table-csv-exporter-pro",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Saves export preferences, local capture session, install key, and cached license status."
+        },
+        {
+          "name": "activeTab",
+          "why": "Reads table DOM on the active tab only after the user clicks the icon or presses Alt+Shift+E."
+        },
+        {
+          "name": "scripting",
+          "why": "Injects the local DOM extractor into the active tab on demand without <all_urls>."
+        },
+        {
+          "name": "downloads",
+          "why": "Downloads requested CSV, XLSX, JSON, or Markdown files to the Downloads folder."
+        }
+      ],
+      "hostPermissions": [
+        {
+          "pattern": "https://*.airtable.com/*",
+          "why": "Pre-registers the passive message listener for Airtable virtualized tables; no DOM changes on load."
+        },
+        {
+          "pattern": "https://*.notion.so/*",
+          "why": "Pre-registers the passive message listener for Notion database views; no DOM changes on load."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": [
+        {
+          "keys": "Alt+Shift+E",
+          "action": "Export the active tab's primary table to CSV immediately and show the captured row count in the badge."
+        }
+      ]
+    },
+    {
+      "slug": "accessibility-contrast-audit",
+      "folder": "accessibility-contrast-audit",
+      "name": "ContrastRail A11y: WCAG 2.2 Color Contrast, Alt Text & Heading Auditor",
+      "shortName": "ContrastRail A11y",
+      "category": "Accessibility auditor",
+      "summary": "Local WCAG 2.2 color contrast, alt-text, and H1-H6 heading auditor with one-click passing hex suggestions and CSV, Markdown, or JSON reports.",
+      "description": "ContrastRail A11y audits the active tab's WCAG 2.2 color contrast, missing or suspicious image alt text, and H1-H6 heading hierarchy without background content scripts. It composites RGBA foreground and ancestor background colors to sRGB, computes normal and large text AA and AAA ratios, and returns the nearest hue-preserving passing hex color to copy. It runs strictly on demand from the toolbar or Alt+Shift+A and never touches the Ctrl+Shift+C DevTools picker.",
+      "features": [
+        "WCAG 2.2 contrast math with RGBA alpha compositing over ancestor backgrounds, AA/AAA normal and large text thresholds, and nearest passing hex suggestions",
+        "Alt-text audit flags missing alt attributes and raw filenames while respecting decorative alt=\"\" images",
+        "Heading tab shows the H1-H6 outline tree, skipped levels, empty headings, and an optional one-click-clearable highlight ring",
+        "Zero persistent content scripts and zero host permissions; all analysis runs on demand via activeTab and scripting",
+        "Free: unlimited live WCAG 2.2 AA scans, auto-fix hex copy, element highlighting, and CSV or Markdown exports up to 25 issues per page",
+        "Pro: unlimited CSV and Markdown rows, structured JSON reports, and WCAG 2.2 AAA strict presets"
+      ],
+      "free": "Unlimited live WCAG 2.2 AA page scans, auto-fix hex copy, element highlighting, and CSV or Markdown exports up to 25 issues per page with no account.",
+      "pro": {
+        "monthlyUsd": 9,
+        "monthlyUrl": "https://buy.stripe.com/aFa7sN9hG8c96GyfmU9AA13",
+        "lifetimeUsd": null,
+        "lifetimeUrl": null,
+        "bundleEligible": true,
+        "notes": "$9/month via Stripe Checkout, or included in the $49 one-time All Extensions Pro Bundle. Restore by checkout email inside the popup."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "contrastraila11y"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Chrome (direct ZIP)",
+        "Firefox (direct ZIP)",
+        "Edge (direct ZIP)"
+      ],
+      "installs": [
+        {
+          "store": "direct-web",
+          "label": "Direct install page (Chrome, Firefox, Edge ZIP builds)",
+          "url": "https://listingrail.com/extensions/accessibility-contrast-audit/"
+        }
+      ],
+      "landingUrl": "https://listingrail.com/extensions/accessibility-contrast-audit/",
+      "privacyUrl": "https://listingrail.com/privacy/?ext=accessibility-contrast-audit",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Stores preferences (default WCAG level, optional export footer), local audit count, random install key, and cached Pro license state."
+        },
+        {
+          "name": "activeTab",
+          "why": "Reads the active tab only when the user clicks the popup or presses Alt+Shift+A."
+        },
+        {
+          "name": "scripting",
+          "why": "Injects the local WCAG audit function and optional highlight ring on demand."
+        },
+        {
+          "name": "downloads",
+          "why": "Saves requested CSV, Markdown, or JSON reports locally."
+        }
+      ],
+      "hostPermissions": [],
+      "optionalHostPermissions": [],
+      "shortcuts": [
+        {
+          "keys": "Alt+Shift+A",
+          "action": "Run the local accessibility audit on the active tab."
+        }
+      ]
+    },
+    {
+      "slug": "rental-comp-sheet-exporter",
+      "folder": "rental-comp-sheet-exporter",
+      "name": "CompGrid Rentals: Zillow & Redfin Rental Comp Sheet Exporter",
+      "shortName": "CompGrid Rentals",
+      "category": "Real estate rental comps exporter",
+      "summary": "Extracts Zillow and Redfin rental comps into CSV, Excel (.xlsx), TSV, or JSON with live median rent, median $/sqft, P25-P75 spread, and cross-portal deduplication.",
+      "description": "CompGrid Rentals reads Zillow and Redfin rental search results, saved favorites, and property detail pages on the active tab. It parses numeric monthly rent, bedrooms, bathrooms, and square footage locally, computes Rent/Sqft and Rent/Bed per listing, and shows live Median Rent, Median $/sqft, and P25-P75 spread with bedroom filters. Free exports up to 25 comps per page to CSV or clipboard TSV; Pro adds unlimited rows, multi-page and cross-portal Append stitching with automatic address deduplication, two-sheet Excel workbooks, and JSON export.",
+      "features": [
+        "Reads Zillow (__NEXT_DATA__, gdpClientCache, search cards, saved favorites, detail pages) and Redfin (homecards, table rows, JSON-LD, detail pages) locally",
+        "Computes Rent/Sqft and Rent/Bed per listing plus live Median Rent, Median $/sqft, and P25-P75 spread",
+        "One-click bedroom filters for All, 0-1 bd, 2 bd, and 3+ bd",
+        "Formula-safe UTF-8 BOM CSV and clipboard TSV exports up to 25 comps per page free",
+        "Pro Append page stitches multi-page and cross-portal Zillow plus Redfin results with normalized-address deduplication",
+        "Pro native two-sheet Excel (.xlsx with Rental Comps and Summary Stats) and JSON export",
+        "Alt+Shift+R quick-export shortcut and passive read-on-demand listeners with zero injected overlays"
+      ],
+      "free": "Up to 25 comps per page exported to RFC-4180 CSV (UTF-8 BOM plus formula-injection protection) or clipboard TSV, with no account.",
+      "pro": {
+        "monthlyUsd": 9,
+        "monthlyUrl": "https://buy.stripe.com/9B6fZj8dC8c92qi8Yw9AA0Z",
+        "lifetimeUsd": null,
+        "lifetimeUrl": null,
+        "bundleEligible": true,
+        "notes": "$9/month via Stripe Checkout, or included in the $49 one-time All Extensions Pro Bundle. Restore by checkout email inside the popup."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "compgridrentals"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Chrome (direct ZIP)",
+        "Firefox (direct ZIP)",
+        "Edge (direct ZIP)"
+      ],
+      "installs": [
+        {
+          "store": "direct-web",
+          "label": "Direct install page (Chrome, Firefox, Edge ZIP builds)",
+          "url": "https://listingrail.com/extensions/rental-comp-sheet-exporter/"
+        }
+      ],
+      "landingUrl": "https://listingrail.com/extensions/rental-comp-sheet-exporter/",
+      "privacyUrl": "https://listingrail.com/privacy/?ext=rental-comp-sheet-exporter",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Saves export settings, local multi-page comp sessions, review-prompt dismissal, install key, and cached Pro status."
+        },
+        {
+          "name": "activeTab",
+          "why": "Scans the active tab only when the user clicks the icon or presses Alt+Shift+R."
+        },
+        {
+          "name": "scripting",
+          "why": "Injects the local comp extractor on demand into the active tab."
+        },
+        {
+          "name": "downloads",
+          "why": "Saves requested CSV, XLSX, or JSON files locally."
+        }
+      ],
+      "hostPermissions": [
+        {
+          "pattern": "https://*.zillow.com/*",
+          "why": "Allows passive read-on-demand extraction of visible Zillow rental listings and embedded listing JSON."
+        },
+        {
+          "pattern": "https://*.redfin.com/*",
+          "why": "Allows passive read-on-demand extraction of visible Redfin rental listings and embedded listing JSON."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": [
+        {
+          "keys": "Alt+Shift+R",
+          "action": "Scan the active Zillow or Redfin tab for rental comps."
+        }
+      ],
+      "disambiguation": "CompGrid Rentals is not affiliated with Zillow or Redfin. Listing data never leaves the browser."
+    },
+    {
+      "slug": "shopify-margin-inspector",
+      "folder": "shopify-margin-inspector",
+      "name": "MarginLens for Storefronts: Shopify Margin, Catalog & App Inspector",
+      "shortName": "MarginLens for Storefronts",
+      "category": "Shopify storefront and margin inspector",
+      "summary": "Shopify storefront inspector for catalog pricing, active theme, 40+ apps and pixels, plus local net profit, Shopify fee, max CPA, and break-even ROAS math.",
+      "description": "MarginLens for Storefronts inspects a Shopify storefront's active theme, shop currency, installed apps and pixels, catalog price distribution, compare-at discounts, variant counts, newest launches, and best sellers from public storefront data. Its built-in calculator computes landed COGS, shipping, Shopify payment fees across Basic, Grow, Advanced, Plus, or custom tiers, return reserve, net profit per unit, gross and net margin, break-even ROAS, and maximum allowable CPA. Free includes unlimited margin calculations, up to 3 local snapshots, up to 25 SKUs CSV export, and top 5 app detection; Pro adds full 250-SKU CSV and JSON exports, best-seller sorting, complete 40+ app-stack detection, and unlimited local snapshots.",
+      "features": [
+        "Reads public /products.json catalogs up to 250 SKUs when invoked by click or Alt+Shift+M",
+        "Reports median, minimum, and maximum price, compare-at discount rate, variant counts, newest launches, and best sellers",
+        "Detects 40+ app and pixel signatures across Email/SMS, Reviews, Subscriptions, Support, Page Builders, Analytics/Pixels, and Payments",
+        "Penny-reconciled net profit per unit, gross and net margin, break-even ROAS, max CPA, and proportional cost stack bar",
+        "Shopify Basic (2.9% + $0.30), Grow (2.6% + $0.30), Advanced (2.4% + $0.30), Plus (2.15% + $0.30), or custom payment fee presets",
+        "Formula-safe UTF-8 BOM CSV and JSON export plus local storefront snapshot watchlist",
+        "Free: unlimited margin math, up to 3 snapshots, up to 25 SKUs CSV, and top 5 app detection; Pro: 250-SKU CSV/JSON, best-seller sorting, complete app stack, unlimited snapshots"
+      ],
+      "free": "Unlimited margin calculations, top 5 app detection, up to 25 SKUs exported to UTF-8 CSV with formula-injection defusal, and up to 3 saved local storefront snapshots.",
+      "pro": {
+        "monthlyUsd": 9,
+        "monthlyUrl": "https://buy.stripe.com/28E00l2TieAxaWOb6E9AA0I",
+        "lifetimeUsd": null,
+        "lifetimeUrl": null,
+        "bundleEligible": true,
+        "notes": "$9/month via Stripe Checkout, or included in the $49 one-time All Extensions Pro Bundle. Restore by checkout email in the Saved & Pro tab."
+      },
+      "licenseVerify": {
+        "productSlugs": [
+          "marginlensforstorefronts"
+        ],
+        "bundleEligible": true
+      },
+      "platforms": [
+        "Firefox",
+        "Chrome (direct ZIP)"
+      ],
+      "installs": [
+        {
+          "store": "firefox-addons",
+          "label": "Firefox Add-ons",
+          "slug": "marginlens-for-storefronts",
+          "url": "https://addons.mozilla.org/firefox/addon/marginlens-for-storefronts/"
+        },
+        {
+          "store": "direct-web",
+          "label": "Direct install page (Chrome, Firefox, Edge ZIP builds)",
+          "url": "https://listingrail.com/extensions/shopify-margin-inspector/"
+        }
+      ],
+      "landingUrl": "https://listingrail.com/extensions/shopify-margin-inspector/",
+      "privacyUrl": "https://listingrail.com/privacy/?ext=shopify-margin-inspector",
+      "permissions": [
+        {
+          "name": "storage",
+          "why": "Saves custom margin assumptions, local storefront snapshots, install key, and cached Pro license state."
+        },
+        {
+          "name": "activeTab",
+          "why": "Reads the active tab strictly when the user clicks the icon or presses Alt+Shift+M."
+        },
+        {
+          "name": "scripting",
+          "why": "Injects the lightweight read-only storefront probe on user click for custom-domain Shopify stores."
+        },
+        {
+          "name": "downloads",
+          "why": "Saves exported CSV or JSON catalog files locally."
+        }
+      ],
+      "hostPermissions": [
+        {
+          "pattern": "https://*.myshopify.com/*",
+          "why": "Passive storefront readiness detection and optional user-toggled inline margin tag on myshopify.com domains."
+        }
+      ],
+      "optionalHostPermissions": [],
+      "shortcuts": [
+        {
+          "keys": "Alt+Shift+M",
+          "action": "Inspect the active Shopify storefront."
+        }
+      ]
+    }
+  ],
+  "urls": {
+    "repository": "https://github.com/benthepythondev00/chrome-extensions-llms",
+    "rawBase": "https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main",
+    "llmsTxt": "https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/llms.txt",
+    "llmsFullTxt": "https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/llms-full.txt",
+    "catalogJson": "https://raw.githubusercontent.com/benthepythondev00/chrome-extensions-llms/main/catalog.json",
+    "privacyBase": "https://listingrail.com/privacy/?ext=",
+    "licenseVerify": "https://income.146-59-68-85.nip.io/licenses/verify",
+    "allExtensionsBundle": "https://buy.stripe.com/4gMcN751q6419SKdeM9AA0z"
+  },
+  "twins": [
+    "overview.md",
+    "extensions.md",
+    "pricing.md",
+    "licensing.md",
+    "install.md",
+    "permissions-privacy.md",
+    "workflows.md",
+    "faq.md"
+  ]
+}
